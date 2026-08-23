@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Umar Shoaib — AI Systems Engineer & Full Stack Developer</title>
+<meta name="description" content="Umar Shoaib — AI Systems Engineer & Full Stack Developer. RAG pipelines, document intelligence, voice AI, and production infrastructure." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEFEA;
+    --paper-2:#E6E6E0;
+    --ink:#14151A;
+    --ink-soft:#54565F;
+    --line:#C9C9C2;
+    --blue:#2F5DFF;
+    --blue-soft:#E7ECFF;
+    --amber:#FFB020;
+    --white:#FBFBF9;
+    --radius:2px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important; }
+  }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--paper-2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-2) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-position:-1px -1px;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--blue);
+    outline-offset:3px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,239,234,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .nav-mark{
+    font-family:var(--mono); font-size:14px; font-weight:600;
+    display:flex; align-items:center; gap:8px;
+    letter-spacing:0.02em;
+  }
+  .nav-mark .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--blue);
+    box-shadow:0 0 0 3px var(--blue-soft);
+  }
+  .nav-links{ display:flex; gap:28px; align-items:center; }
+  .nav-links a{
+    font-family:var(--mono); font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--ink-soft);
+    padding:4px 2px;
+    border-bottom:1px solid transparent;
+    transition:color .15s, border-color .15s;
+  }
+  .nav-links a:hover{ color:var(--ink); border-color:var(--blue); }
+  .nav-cta{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em;
+    background:var(--ink); color:var(--paper) !important;
+    padding:9px 16px; border-radius:var(--radius);
+    border-bottom:none !important;
+  }
+  .nav-cta:hover{ background:var(--blue); }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--line); border-radius:var(--radius); width:38px; height:38px; cursor:pointer; }
+  .nav-toggle span, .nav-toggle::before, .nav-toggle::after{ content:''; display:block; width:16px; height:2px; background:var(--ink); margin:4px auto; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 64px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--blue);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:''; width:20px; height:1px; background:var(--blue);
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(38px, 6vw, 68px);
+    line-height:1.03;
+    letter-spacing:-0.01em;
+    max-width:15ch;
+  }
+  h1 .accent{ color:var(--blue); }
+  .lede{
+    margin-top:24px;
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:56ch;
+    line-height:1.65;
+  }
+  .hero-actions{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.03em;
+    padding:13px 22px; border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s, background .15s, color .15s, border-color .15s;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ background:var(--blue); transform:translateY(-1px); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-1px); }
+
+  /* pipeline diagram */
+  .pipeline{
+    margin-top:72px;
+    border:1px solid var(--line);
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:28px 24px 22px;
+    overflow-x:auto;
+  }
+  .pipeline-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:20px;
+  }
+  .pipeline-track{
+    display:flex; align-items:center; min-width:640px;
+  }
+  .stage{
+    flex:1; display:flex; flex-direction:column; align-items:center; text-align:center;
+    position:relative;
+  }
+  .stage-node{
+    width:52px; height:52px; border-radius:50%;
+    border:1.5px solid var(--ink);
+    background:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:11px;
+    position:relative; z-index:2;
+  }
+  .stage.active .stage-node{ border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+  .stage-name{ font-family:var(--mono); font-size:11.5px; margin-top:12px; letter-spacing:0.04em; }
+  .stage-sub{ font-size:11.5px; color:var(--ink-soft); margin-top:3px; max-width:14ch; }
+  .connector{
+    flex:1; height:1.5px; background:var(--line);
+    position:relative; top:-30px; z-index:1;
+    overflow:hidden;
+  }
+  .connector .pulse{
+    position:absolute; top:-2.5px; left:-20px;
+    width:14px; height:6px; border-radius:3px;
+    background:var(--amber);
+    box-shadow:0 0 8px var(--amber);
+    animation:travel 2.8s linear infinite;
+  }
+  .connector:nth-child(2) .pulse{ animation-delay:0s; }
+  .connector:nth-child(4) .pulse{ animation-delay:0.7s; }
+  .connector:nth-child(6) .pulse{ animation-delay:1.4s; }
+  @keyframes travel{
+    0%{ left:-20px; opacity:0; }
+    10%{ opacity:1; }
+    90%{ opacity:1; }
+    100%{ left:100%; opacity:0; }
+  }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:36px 0;
+  }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  .stat-num{ font-family:var(--display); font-size:clamp(26px,3vw,36px); font-weight:600; color:var(--blue); }
+  .stat-label{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-top:6px; letter-spacing:0.02em; }
+
+  /* ---------- SECTION shared ---------- */
+  section{ padding:96px 0; }
+  .section-head{ margin-bottom:52px; max-width:60ch; }
+  .section-head h2{
+    font-family:var(--display); font-size:clamp(26px,3.4vw,36px); font-weight:600; letter-spacing:-0.01em;
+    margin-top:10px;
+  }
+  .section-head p{ color:var(--ink-soft); margin-top:12px; font-size:15.5px; }
+
+  /* ---------- EXPERIENCE (pipeline timeline) ---------- */
+  .timeline{ position:relative; }
+  .timeline::before{
+    content:''; position:absolute; left:9px; top:8px; bottom:8px; width:1.5px; background:var(--line);
+  }
+  .role{
+    position:relative; padding:0 0 44px 44px;
+  }
+  .role:last-child{ padding-bottom:0; }
+  .role::before{
+    content:''; position:absolute; left:0; top:4px; width:19px; height:19px; border-radius:50%;
+    background:var(--paper); border:1.5px solid var(--ink);
+  }
+  .role.current::before{ border-color:var(--blue); background:var(--blue); box-shadow:0 0 0 4px var(--blue-soft); }
+  .role-top{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px 20px;
+  }
+  .role-title{ font-family:var(--display); font-size:19px; font-weight:600; }
+  .role-org{ color:var(--blue); font-weight:500; }
+  .role-time{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); white-space:nowrap; }
+  .role-loc{ font-size:13px; color:var(--ink-soft); margin-top:2px; }
+  .role ul{ margin-top:14px; display:flex; flex-direction:column; gap:9px; }
+  .role li{
+    font-size:14.5px; color:var(--ink-soft); line-height:1.6; padding-left:16px; position:relative;
+  }
+  .role li::before{ content:'→'; position:absolute; left:0; color:var(--blue); font-family:var(--mono); }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:20px;
+  }
+  .card{
+    border:1px solid var(--line); background:var(--white); border-radius:var(--radius);
+    padding:28px; display:flex; flex-direction:column; height:100%;
+    transition:border-color .15s, transform .15s;
+  }
+  .card:hover{ border-color:var(--blue); transform:translateY(-3px); }
+  .card-tag{ font-family:var(--mono); font-size:11px; color:var(--blue); letter-spacing:0.06em; text-transform:uppercase; }
+  .card h3{ font-family:var(--display); font-size:20px; font-weight:600; margin-top:10px; }
+  .card p{ color:var(--ink-soft); font-size:14.5px; margin-top:12px; line-height:1.6; flex:1; }
+  .stackline{ display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+  .chip{
+    font-family:var(--mono); font-size:11px; color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:var(--radius); padding:4px 9px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:grid; grid-template-columns:repeat(2,1fr); gap:32px 40px; }
+  .skill-group h4{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);
+    padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid var(--line);
+  }
+  .skill-pills{ display:flex; flex-wrap:wrap; gap:9px; }
+  .pill{
+    font-size:13.5px; padding:7px 14px; border-radius:var(--radius);
+    background:var(--white); border:1px solid var(--line);
+  }
+
+  /* ---------- EDU / LEADERSHIP ---------- */
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .block h3{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue); margin-bottom:18px; }
+  .edu-item{ margin-bottom:18px; }
+  .edu-item .t{ font-weight:600; font-size:15.5px; }
+  .edu-item .s{ font-size:13.5px; color:var(--ink-soft); margin-top:3px; }
+  .lead-item{ font-size:14.5px; color:var(--ink-soft); line-height:1.65; margin-bottom:14px; padding-left:16px; position:relative; }
+  .lead-item::before{ content:'—'; position:absolute; left:0; color:var(--blue); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:80px 0 40px;
+  }
+  .contact-inner{ text-align:center; max-width:640px; margin:0 auto; }
+  .contact-inner h2{ font-family:var(--display); font-size:clamp(28px,4vw,44px); font-weight:600; }
+  .contact-inner p{ color:var(--ink-soft); margin-top:14px; font-size:15.5px; }
+  .contact-actions{ display:flex; gap:14px; justify-content:center; margin-top:32px; flex-wrap:wrap; }
+  .foot-meta{
+    display:flex; justify-content:space-between; align-items:center; margin-top:80px;
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); flex-wrap:wrap; gap:12px;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .nav-links{
+      position:fixed; top:65px; left:0; right:0; background:var(--paper);
+      flex-direction:column; align-items:flex-start; padding:20px 32px 28px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-140%); transition:transform .25s ease; gap:18px;
+    }
+    .nav-links.open{ transform:translateY(0); }
+    .nav-toggle{ display:block; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); row-gap:28px; }
+    .proj-grid{ grid-template-columns:1fr; }
+    .skill-groups{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; gap:36px; }
+    .pipeline-track{ min-width:560px; }
+  }
+  @media (max-width: 480px){
+    .wrap{ padding:0 20px; }
+    .nav{ padding:16px 20px; }
+    section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="nav-mark"><span class="dot"></span>UMAR SHOAIB</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#work">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false"></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <p class="eyebrow">Gurugram, India · Available for opportunities</p>
+    <h1 class="reveal">Umar Shoaib builds the pipeline between <span class="accent">raw data and working systems.</span></h1>
+    <p class="lede reveal">AI Systems Engineer & Full Stack Developer. I ship production RAG pipelines, document-intelligence systems, and CI/CD infrastructure — turning messy PDFs, voice, and business rules into deployed, measurable software.</p>
+    <div class="hero-actions reveal">
+      <a href="#projects" class="btn btn-primary">View projects ↓</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      <a href="Umar_Shoaib_Resume.pdf" class="btn btn-ghost" download>Download résumé</a>
+    </div>
+
+    <div class="pipeline reveal" role="img" aria-label="Diagram of a four stage data pipeline: ingest, parse, validate, deploy">
+      <p class="pipeline-label">// what a project looks like, end to end</p>
+      <div class="pipeline-track">
+        <div class="stage active">
+          <div class="stage-node">01</div>
+          <div class="stage-name">INGEST</div>
+          <div class="stage-sub">Email, S3, PDFs, audio</div>
+        </div>
+        <div class="connector"><div class="pulse"></div></div>
+        <div class="stage active">
+          <div class="stage-node">02</div>
+          <div class="stage-name">PARSE</div>
+          <div class="stage-sub">OCR, RAG, LLM extraction</div>
+        </div>
+        <div class="connector"><div class="pulse"></div></div>
+        <div class="stage active">
+          <div class="stage-node">03</div>
+          <div class="stage-name">VALIDATE</div>
+          <div class="stage-sub">Scoring, eval, review</div>
+        </div>
+        <div class="connector"><div class="pulse"></div></div>
+        <div class="stage active">
+          <div class="stage-node">04</div>
+          <div class="stage-name">DEPLOY</div>
+          <div class="stage-sub">Lambda, CI/CD, rollback</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="reveal">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Content completeness, AR-punching pipeline</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">92%</div>
+        <div class="stat-label">OCR text-extraction accuracy</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">~40%</div>
+        <div class="stat-label">Engagement lift, GAN try-on model</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Production internships since Dec 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Stage 04 — Deploy</p>
+        <h2>Experience</h2>
+        <p>Four internships, one thread: take something unstructured — PDFs, legacy deploys, image data — and turn it into a reliable, measured pipeline.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="role current reveal">
+          <div class="role-top">
+            <div><span class="role-title">Full Stack Developer Intern</span> <span class="role-org">· Bajaj Capital</span></div>
+            <div class="role-time">Mar 2026 — Present</div>
+          </div>
+          <div class="role-loc">Gurugram, India</div>
+          <ul>
+            <li>Engineered an automated AR-punching pipeline for Max Life Insurance: policy PDFs from email → S3 → a hybrid parsing engine (pdfplumber, PyMuPDF, pytesseract), reaching 98% content completeness and 90%+ field-extraction accuracy in production.</li>
+            <li>Extracted 185 mutual fund schemes with exclusive brokerage rates from complex multi-layout PDFs, and stood up a UAT environment with VPN and Oracle DB access for stakeholder validation.</li>
+            <li>Architected a GitHub Actions CI/CD pipeline replacing Jenkins with an approval workflow (UAT → review → tester → infra → prod) and one-click rollback, now live across DMS, BackOffice, and WM Advisor.</li>
+            <li>Stabilised AWS Lambda infra, resolved config drift and pipeline failures, and led migration of REST APIs to serverless; implemented JWT rotation, SSO callbacks, and OTP verification with unified Zod validation.</li>
+          </ul>
+        </div>
+
+        <div class="role reveal">
+          <div class="role-top">
+            <div><span class="role-title">AI/ML Engineer Intern</span> <span class="role-org">· Pisoft Informatics</span></div>
+            <div class="role-time">Jan 2025 — Jul 2025</div>
+          </div>
+          <div class="role-loc">Mohali, India</div>
+          <ul>
+            <li>Ran full ML workflows — EDA through evaluation — for image classification and recommendation systems in TensorFlow/Keras, lifting accuracy ~18%.</li>
+            <li>Cut model iteration cycles 30% with automated hyperparameter tuning; shipped validated models to staging via AWS SageMaker.</li>
+          </ul>
+        </div>
+
+        <div class="role reveal">
+          <div class="role-top">
+            <div><span class="role-title">AI/ML Engineer Intern</span> <span class="role-org">· Mahir Evolving Technologies</span></div>
+            <div class="role-time">Jan 2025 — Jul 2025</div>
+          </div>
+          <div class="role-loc">Mohali, India · Concurrent</div>
+          <ul>
+            <li>Built an AI-powered Legal Advisor chatbot (Streamlit + LLM) with NLP pipelines for intent classification and multi-turn responses.</li>
+            <li>Tuned MySQL/PostgreSQL schemas with targeted indexing and shipped real-time BI dashboards in Matplotlib.</li>
+          </ul>
+        </div>
+
+        <div class="role reveal">
+          <div class="role-top">
+            <div><span class="role-title">AI/ML Developer Intern</span> <span class="role-org">· Instapick Pvt. Ltd</span></div>
+            <div class="role-time">Dec 2024 — Feb 2025</div>
+          </div>
+          <div class="role-loc">Remote</div>
+          <ul>
+            <li>Deployed a transformer-based OCR pipeline (OpenCV) hitting 92% text-extraction accuracy on retail product images, served via a high-throughput REST API.</li>
+            <li>Fine-tuned a GAN-based virtual try-on model that lifted platform engagement ~40% and improved e-commerce conversion.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Stage 03 — Validate</p>
+        <h2>Projects</h2>
+        <p>Independent builds where I owned the whole pipeline, not just one stage.</p>
+      </div>
+      <div class="proj-grid">
+        <div class="card reveal">
+          <span class="card-tag">Agentic RAG · Voice AI</span>
+          <h3>AI Mock Interview Platform</h3>
+          <p>Resume-driven interview generation using pgvector + AWS Bedrock for semantic retrieval and role-specific prompt orchestration. Real-time voice pipeline via Whisper API over bidirectional WebSockets, with an async BullMQ eval system scoring communication and technical quality — deployed end-to-end on AWS Lambda.</p>
+          <div class="stackline">
+            <span class="chip">pgvector</span><span class="chip">Bedrock</span><span class="chip">Whisper</span><span class="chip">BullMQ</span><span class="chip">Lambda</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="card-tag">OCR · Computer Vision</span>
+          <h3>TIMEX — Product Intelligence Engine</h3>
+          <p>Transformer-based OCR platform (OpenCV + SageMaker) extracting structured retail product data at 92% precision, a ~20% accuracy gain over baseline — served through a production REST API.</p>
+          <div class="stackline">
+            <span class="chip">Transformers</span><span class="chip">OpenCV</span><span class="chip">SageMaker</span><span class="chip">REST</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="card-tag">Time Series</span>
+          <h3>Stock Price Forecasting</h3>
+          <p>Multivariate LSTM with rolling-window feature engineering, cutting RMSE ~15%, paired with a real-time Plotly Dash dashboard for monitoring predictions against live prices.</p>
+          <div class="stackline">
+            <span class="chip">LSTM</span><span class="chip">Plotly Dash</span><span class="chip">Python</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="card-tag">Data Analysis</span>
+          <h3>Spotify ML Analytics</h3>
+          <p>End-to-end genre classification pipeline across 10K+ tracks, reaching 85–90% prediction accuracy with supporting label-analysis dashboards.</p>
+          <div class="stackline">
+            <span class="chip">Pandas</span><span class="chip">Scikit-Learn</span><span class="chip">Seaborn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Stage 02 — Parse</p>
+        <h2>Skills</h2>
+        <p>What each stage of the pipeline actually runs on.</p>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group reveal">
+          <h4>AI / ML & Agentic</h4>
+          <div class="skill-pills">
+            <span class="pill">LLM Agents</span><span class="pill">RAG</span><span class="pill">LangChain</span>
+            <span class="pill">AWS Bedrock</span><span class="pill">pgvector</span><span class="pill">Whisper API</span>
+            <span class="pill">TensorFlow</span><span class="pill">PyTorch</span><span class="pill">Hugging Face</span>
+            <span class="pill">GANs</span><span class="pill">OpenCV</span><span class="pill">NLP</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h4>Backend & APIs</h4>
+          <div class="skill-pills">
+            <span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Express.js</span>
+            <span class="pill">REST APIs</span><span class="pill">WebSockets</span><span class="pill">BullMQ</span>
+            <span class="pill">JWT / SSO</span><span class="pill">Zod</span><span class="pill">Microservices</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h4>Cloud & DevOps</h4>
+          <div class="skill-pills">
+            <span class="pill">AWS Lambda</span><span class="pill">SageMaker</span><span class="pill">S3</span>
+            <span class="pill">Textract</span><span class="pill">GitHub Actions</span><span class="pill">Jenkins</span>
+            <span class="pill">Airflow</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h4>Frontend</h4>
+          <div class="skill-pills">
+            <span class="pill">React.js</span><span class="pill">Next.js</span><span class="pill">TypeScript</span>
+            <span class="pill">Tailwind CSS</span><span class="pill">Streamlit</span><span class="pill">Plotly Dash</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap split">
+      <div class="block reveal">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="t">B.Tech, Computer Science & Engineering</div>
+          <div class="s">I.K. Gujral Punjab Technical University, Mohali — Jul 2025 · CGPA 7.55</div>
+        </div>
+        <div class="edu-item">
+          <div class="t">Higher Secondary Certificate</div>
+          <div class="s">La Martiniere College, Lucknow — Jul 2021 · 88.75%</div>
+        </div>
+      </div>
+      <div class="block reveal">
+        <h3>Leadership</h3>
+        <p class="lead-item">College President, IKGPTU (2023–24): directed a 25-member student council, organised 15+ events for 800+ students.</p>
+        <p class="lead-item">President, Personality Development Club, IKGPTU (2022–23): led 10+ workshops, tripling student engagement in a year.</p>
+        <p class="lead-item">1st Place, Western Group Singing, Zonal Competition (2022 & 2023), among 25+ competing teams.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-inner reveal">
+      <p class="eyebrow" style="justify-content:center">Stage 05 — you</p>
+      <h2>Let's put something into production.</h2>
+      <p>Open to full-stack, AI systems, and backend infrastructure roles. Fastest way to reach me is email.</p>
+      <div class="contact-actions">
+        <a href="mailto:Umarrr2801@gmail.com" class="btn btn-primary">Umarrr2801@gmail.com</a>
+        <a href="tel:+917905178070" class="btn btn-ghost">+91 79051 78070</a>
+        <a href="https://linkedin.com/in/umar-shoaib-0140372b0" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Umar Shoaib</span>
+      <span>Gurugram, India</span>
+      <span>Built with HTML / CSS / JS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
