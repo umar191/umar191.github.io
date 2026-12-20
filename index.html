@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Umar Shoaib — AI Systems Engineer & Full Stack Developer</title>
-<meta name="description" content="Umar Shoaib — AI Systems Engineer & Full Stack Developer. RAG pipelines, document intelligence, voice AI, and production infrastructure." />
+<title>Umar Shoaib — Software Engineer · AI Systems & Full Stack</title>
+<meta name="description" content="Umar Shoaib — Software Engineer building production LLM pipelines, document intelligence, voice AI, and serverless infrastructure." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -259,6 +259,8 @@
   .card h3{ font-family:var(--display); font-size:20px; font-weight:600; margin-top:10px; }
   .card p{ color:var(--ink-soft); font-size:14.5px; margin-top:12px; line-height:1.6; flex:1; }
   .stackline{ display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+  .card-links{ display:flex; gap:16px; margin-top:16px; font-family:var(--mono); font-size:12px; }
+  .card-links a{ color:var(--blue); border-bottom:1px solid currentColor; }
   .chip{
     font-family:var(--mono); font-size:11px; color:var(--ink-soft);
     border:1px solid var(--line); border-radius:var(--radius); padding:4px 9px;
@@ -347,7 +349,7 @@
   <section class="hero wrap">
     <p class="eyebrow">Gurugram, India · Available for opportunities</p>
     <h1 class="reveal">Umar Shoaib builds the pipeline between <span class="accent">raw data and working systems.</span></h1>
-    <p class="lede reveal">AI Systems Engineer & Full Stack Developer. I ship production RAG pipelines, document-intelligence systems, and CI/CD infrastructure — turning messy PDFs, voice, and business rules into deployed, measurable software.</p>
+    <p class="lede reveal">Software Engineer working on AI systems and full-stack infrastructure. I ship production LLM pipelines, document-intelligence systems, and CI/CD — turning messy PDFs, voice, and business rules into deployed, measurable software.</p>
     <div class="hero-actions reveal">
       <a href="#projects" class="btn btn-primary">View projects ↓</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
@@ -387,20 +389,20 @@
   <section class="stats">
     <div class="wrap stats-grid">
       <div class="reveal">
+        <div class="stat-num">~94%</div>
+        <div class="stat-label">Cost cut per LLM snapshot (₹14 → ₹0.90)</div>
+      </div>
+      <div class="reveal">
         <div class="stat-num">98%</div>
-        <div class="stat-label">Content completeness, AR-punching pipeline</div>
+        <div class="stat-label">Content completeness, policy-PDF pipeline</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Internal platforms on CI/CD with one-click rollback</div>
       </div>
       <div class="reveal">
         <div class="stat-num">92%</div>
         <div class="stat-label">OCR text-extraction accuracy</div>
-      </div>
-      <div class="reveal">
-        <div class="stat-num">~40%</div>
-        <div class="stat-label">Engagement lift, GAN try-on model</div>
-      </div>
-      <div class="reveal">
-        <div class="stat-num">4</div>
-        <div class="stat-label">Production internships since Dec 2024</div>
       </div>
     </div>
   </section>
@@ -410,21 +412,23 @@
       <div class="section-head reveal">
         <p class="eyebrow">Stage 04 — Deploy</p>
         <h2>Experience</h2>
-        <p>Four internships, one thread: take something unstructured — PDFs, legacy deploys, image data — and turn it into a reliable, measured pipeline.</p>
+        <p>One thread throughout: take something unstructured — reports, PDFs, legacy deploys, image data — and turn it into a reliable, measured pipeline.</p>
       </div>
 
       <div class="timeline">
         <div class="role current reveal">
           <div class="role-top">
-            <div><span class="role-title">Full Stack Developer Intern</span> <span class="role-org">· Bajaj Capital</span></div>
-            <div class="role-time">Mar 2026 — Present</div>
+            <div><span class="role-title">Software Engineer</span> <span class="role-org">· Bajaj Capital Group</span></div>
+            <div class="role-time">Sep 2026 — Present</div>
           </div>
-          <div class="role-loc">Gurugram, India</div>
+          <div class="role-loc">Gurugram, India · Joined as Full Stack Developer Intern, Mar 2026 — Aug 2026</div>
           <ul>
-            <li>Engineered an automated AR-punching pipeline for Max Life Insurance: policy PDFs from email → S3 → a hybrid parsing engine (pdfplumber, PyMuPDF, pytesseract), reaching 98% content completeness and 90%+ field-extraction accuracy in production.</li>
-            <li>Extracted 185 mutual fund schemes with exclusive brokerage rates from complex multi-layout PDFs, and stood up a UAT environment with VPN and Oracle DB access for stakeholder validation.</li>
-            <li>Architected a GitHub Actions CI/CD pipeline replacing Jenkins with an approval workflow (UAT → review → tester → infra → prod) and one-click rollback, now live across DMS, BackOffice, and WM Advisor.</li>
-            <li>Stabilised AWS Lambda infra, resolved config drift and pipeline failures, and led migration of REST APIs to serverless; implemented JWT rotation, SSO callbacks, and OTP verification with unified Zod validation.</li>
+            <li>Built an LLM pipeline that condenses 13-page portfolio reports into a one-page customer snapshot using Claude Sonnet and Haiku on GCP Vertex AI, cutting per-snapshot cost from ₹14 to ₹0.90 (~94%); automated checks (A4 fit, required sections, figure accuracy vs. source) gate delivery, with failures held, escalated and logged. Live in production.</li>
+            <li>Engineered an automated AR-punching pipeline for an insurance partner: policy PDFs from email → S3 → a hybrid parsing engine (pdfplumber, PyMuPDF, pytesseract), reaching 98% content completeness and 90%+ field-extraction accuracy.</li>
+            <li>Architected a GitHub Actions CI/CD pipeline replacing Jenkins with an approval workflow (UAT → review → tester → infra → prod) and one-click rollback, live across 3 internal platforms.</li>
+            <li>Own parity verification for a back-office API migration from .NET to Node.js on AWS Lambda across 7 controllers and 11 endpoints; resolved Oracle connection-pool, Redis and auth differences (GUID tokens vs. Cognito JWT).</li>
+            <li>Led Phase 2 of an internal analytics platform: unified UAT and production frontends into one repo with environment-driven config, delivered a Tailwind CSS UI revamp and S3 pre-signed URL APIs.</li>
+            <li>Migrated REST APIs to AWS Lambda with JWT rotation, SSO callbacks and OTP verification (Zod validation); updated Playwright RPA automation after a vendor UI change.</li>
           </ul>
         </div>
 
@@ -476,6 +480,18 @@
       </div>
       <div class="proj-grid">
         <div class="card reveal">
+          <span class="card-tag">Multi-agent LLM · Full stack</span>
+          <h3>HireSense — AI Resume ATS Analyzer</h3>
+          <p>Upload a resume and get an ATS score, job-description match, missing keywords and AI-rewritten bullets, then edit and export as PDF. Two Gemini agents (analyser + critic) with schema-validated JSON output and model fallback; JWT auth, per-user ownership checks, rate limits and a daily AI cap, covered by 41 automated tests. Deployed at ₹0 on Vercel, Render and Neon.</p>
+          <div class="stackline">
+            <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Gemini</span>
+          </div>
+          <div class="card-links">
+            <a href="https://hiresense-eight.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+            <a href="https://github.com/umar191/Hiresense" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
           <span class="card-tag">Agentic RAG · Voice AI</span>
           <h3>AI Mock Interview Platform</h3>
           <p>Resume-driven interview generation using pgvector + AWS Bedrock for semantic retrieval and role-specific prompt orchestration. Real-time voice pipeline via Whisper API over bidirectional WebSockets, with an async BullMQ eval system scoring communication and technical quality — deployed end-to-end on AWS Lambda.</p>
@@ -523,6 +539,7 @@
           <h4>AI / ML & Agentic</h4>
           <div class="skill-pills">
             <span class="pill">LLM Agents</span><span class="pill">RAG</span><span class="pill">LangChain</span>
+            <span class="pill">Claude API</span><span class="pill">GCP Vertex AI</span><span class="pill">LLM Evals</span>
             <span class="pill">AWS Bedrock</span><span class="pill">pgvector</span><span class="pill">Whisper API</span>
             <span class="pill">TensorFlow</span><span class="pill">PyTorch</span><span class="pill">Hugging Face</span>
             <span class="pill">GANs</span><span class="pill">OpenCV</span><span class="pill">NLP</span>
@@ -531,17 +548,18 @@
         <div class="skill-group reveal">
           <h4>Backend & APIs</h4>
           <div class="skill-pills">
-            <span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Express.js</span>
-            <span class="pill">REST APIs</span><span class="pill">WebSockets</span><span class="pill">BullMQ</span>
-            <span class="pill">JWT / SSO</span><span class="pill">Zod</span><span class="pill">Microservices</span>
+            <span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">TypeScript</span><span class="pill">Express.js</span>
+            <span class="pill">REST APIs</span><span class="pill">WebSockets</span><span class="pill">BullMQ</span><span class="pill">Redis</span>
+            <span class="pill">JWT / SSO / Cognito</span><span class="pill">Zod</span><span class="pill">Playwright RPA</span>
+            <span class="pill">pdfplumber</span><span class="pill">PyMuPDF</span><span class="pill">pytesseract</span>
           </div>
         </div>
         <div class="skill-group reveal">
           <h4>Cloud & DevOps</h4>
           <div class="skill-pills">
-            <span class="pill">AWS Lambda</span><span class="pill">SageMaker</span><span class="pill">S3</span>
-            <span class="pill">Textract</span><span class="pill">GitHub Actions</span><span class="pill">Jenkins</span>
-            <span class="pill">Airflow</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span>
+            <span class="pill">AWS Lambda</span><span class="pill">API Gateway</span><span class="pill">SageMaker</span><span class="pill">S3</span>
+            <span class="pill">GCP</span><span class="pill">GitHub Actions</span><span class="pill">Jenkins</span><span class="pill">Airflow</span>
+            <span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Oracle DB</span>
           </div>
         </div>
         <div class="skill-group reveal">
@@ -572,6 +590,7 @@
         <h3>Leadership</h3>
         <p class="lead-item">College President, IKGPTU (2023–24): directed a 25-member student council, organised 15+ events for 800+ students.</p>
         <p class="lead-item">President, Personality Development Club, IKGPTU (2022–23): led 10+ workshops, tripling student engagement in a year.</p>
+        <p class="lead-item">Technical Interviewer, Bajaj Capital: conduct technical interviews for .NET/Node.js developer candidates.</p>
         <p class="lead-item">1st Place, Western Group Singing, Zonal Competition (2022 & 2023), among 25+ competing teams.</p>
       </div>
     </div>
@@ -589,6 +608,7 @@
         <a href="mailto:Umarrr2801@gmail.com" class="btn btn-primary">Umarrr2801@gmail.com</a>
         <a href="tel:+917905178070" class="btn btn-ghost">+91 79051 78070</a>
         <a href="https://linkedin.com/in/umar-shoaib-0140372b0" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+        <a href="https://github.com/umar191" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
       </div>
     </div>
     <div class="foot-meta">
